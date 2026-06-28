@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package ratelimiter.v1;
+
+// This defines the Go package name that will be generated
+option go_package = "github.com/distributed-rate-limiter/api/ratelimiter/v1";
+
+// The RateLimiterService definition.
+service RateLimiterService {
+  // Allow checks if a specific request should be allowed.
+  rpc Allow (AllowRequest) returns (AllowResponse);
+}
+
+// The request message containing the client identifier.
+message AllowRequest {
+  // The unique identifier for the client (e.g., IP address, user ID, API key).
+  string key = 1;
+}
+
+// The response message indicating whether the request is allowed.
+message AllowResponse {
+  // True if the request is within the rate limit, false if it should be blocked.
+  bool allowed = 1;
+}
