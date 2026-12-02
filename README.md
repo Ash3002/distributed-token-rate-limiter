@@ -1,6 +1,6 @@
 # Distributed Token-Bucket Rate Limiter
 
-A **production-grade, highly concurrent, distributed rate limiter** built in Go from first principles. Enforces per-client quotas across multiple service replicas using atomic Redis Lua scripts, exposed as a gRPC middleware layer, with full Prometheus observability.
+A distributed token-bucket rate limiter in Go. It enforces per-client quotas across multiple service replicas with an atomic Redis Lua script, runs as gRPC middleware, and exports Prometheus metrics.
 
 ---
 
@@ -228,7 +228,7 @@ go run ./cmd/server/main.go
 
 ## Phase-by-Phase Learning Roadmap
 
-This project was built incrementally to demonstrate how production distributed systems evolve:
+This project was built incrementally in four phases, from a single-process limiter to a distributed one:
 
 | Phase | What We Built | Key Concept |
 |-------|--------------|-------------|

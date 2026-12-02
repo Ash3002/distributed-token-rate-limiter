@@ -22,7 +22,7 @@ func TestMemoryRateLimiter_Concurrency(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			
+
 			allowed, _ := rl.Allow(ctx, key)
 			if allowed {
 				successMu.Lock()

@@ -40,7 +40,7 @@ func RateLimitInterceptor(rl limiter.RateLimiter) grpc.UnaryServerInterceptor {
 		info *grpc.UnaryServerInfo,
 		handler grpc.UnaryHandler,
 	) (interface{}, error) {
-		
+
 		// 1. Extract the client identifier (e.g., an IP address or API Key) from the gRPC metadata.
 		// If none is provided, we can fallback to a default or block them.
 		var clientKey string
@@ -56,13 +56,13 @@ func RateLimitInterceptor(rl limiter.RateLimiter) grpc.UnaryServerInterceptor {
 
 		// 2. Call our unified RateLimiter interface (could be Redis or Memory!)
 		allowed, err := rl.Allow(ctx, clientKey)
-		
+
 		// --- RECORD LATENCY ---
 		// We record how long the Redis Lua script (or memory math) actually took.
 		limiterLatency.Observe(time.Since(startTime).Seconds())
 
 		if err != nil {
-			// If our Redis cluster is down, we might want to fail open or fail closed. 
+			// If our Redis cluster is down, we might want to fail open or fail closed.
 			// Failing closed (blocking) is safer for protecting downstream services.
 			return nil, status.Errorf(codes.Internal, "rate limiter error: %v", err)
 		}

@@ -5,7 +5,6 @@ import (
 	"net"
 	"net/http"
 
-	ratelimiterv1 "github.com/distributed-rate-limiter/api/ratelimiter/v1"
 	"github.com/distributed-rate-limiter/internal/limiter"
 	"github.com/distributed-rate-limiter/internal/middleware"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
@@ -27,9 +26,9 @@ func main() {
 	grpcServer := grpc.NewServer(
 		grpc.UnaryInterceptor(middleware.RateLimitInterceptor(redisLimiter)),
 	)
-	
+
 	// Normally we would register our actual API endpoints here...
-	// ratelimiterv1.RegisterRateLimiterServiceServer(grpcServer, &myServer{})
+	// Service handlers from api/ratelimiter/v1 are registered here once the protobuf code is generated.
 
 	// 4. Start an HTTP server on port 2112 exclusively for Prometheus to pull metrics!
 	go func() {
